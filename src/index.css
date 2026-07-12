@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --neon-purple: #a855f7;
+    --neon-blue: #3b82f6;
+    --neon-cyan: #22d3ee;
+    --neon-green: #10b981;
+    --gold: #f59e0b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #040818;
+    color: #f0f4ff;
+    overflow-x: hidden;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #040818; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--neon-purple), var(--neon-blue));
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .font-game { font-family: 'Orbitron', sans-serif; }
+  .font-main { font-family: 'Rajdhani', sans-serif; }
+
+  .glass-card {
+    background: rgba(10, 18, 50, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 24px;
+  }
+
+  .neon-border {
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.15), inset 0 0 20px rgba(168, 85, 247, 0.03);
+  }
+
+  .neon-text {
+    background: linear-gradient(135deg, #fff 0%, #c084fc 50%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-glow-purple {
+    background: linear-gradient(135deg, #a855f7 0%, #7c3aed 50%, #3b82f6 100%);
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.5), 0 0 40px rgba(168, 85, 247, 0.15);
+    transition: all 0.3s ease;
+  }
+  .btn-glow-purple:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(168, 85, 247, 0.7), 0 0 60px rgba(168, 85, 247, 0.25);
+  }
+  .btn-glow-purple:active { transform: translateY(0) scale(0.98); }
+
+  .btn-glow-green {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+    transition: all 0.3s ease;
+  }
+  .btn-glow-green:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(16, 185, 129, 0.6);
+  }
+
+  .package-card-hover {
+    transition: all 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+  }
+  .package-card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(168, 85, 247, 0.5) !important;
+    box-shadow: 0 20px 60px rgba(168, 85, 247, 0.25), 0 0 0 1px rgba(168, 85, 247, 0.1);
+  }
+}
+
+@layer utilities {
+  .bg-game {
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(30,63,168,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 100%, rgba(168,85,247,0.12) 0%, transparent 60%),
+      #040818;
+  }
+
+  .animate-pulse-dot {
+    animation: pulseDot 2s ease-in-out infinite;
+  }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .animate-coin-spin {
+    animation: coinSpin 4s ease-in-out infinite;
+  }
+  @keyframes coinSpin {
+    0%, 100% { transform: rotateY(0deg) scale(1); }
+    50% { transform: rotateY(180deg) scale(1.1); }
+  }
+
+  .animate-float {
+    animation: floatUp 3s ease-in-out infinite;
+  }
+  @keyframes floatUp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .animate-rotate-bg {
+    animation: rotateBg 8s linear infinite;
+  }
+  @keyframes rotateBg {
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  @keyframes slideIn {
+    from { transform: translateX(-350px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  .animate-slide-out {
+    animation: slideOut 0.4s ease forwards;
+  }
+  @keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(-350px); opacity: 0; }
+  }
+
+  .animate-pop-in {
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .animate-expand-ring {
+    animation: expandRing 2s ease-out infinite;
+  }
+  @keyframes expandRing {
+    from { transform: scale(1); opacity: 0.6; }
+    to { transform: scale(1.7); opacity: 0; }
+  }
+
+  .glow-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(168,85,247,0.4), rgba(59,130,246,0.4), transparent);
+  }
+
+  .timer-red { color: #ef4444; text-shadow: 0 0 20px rgba(239,68,68,0.5); }
+}
